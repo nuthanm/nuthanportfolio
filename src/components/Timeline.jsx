@@ -113,7 +113,7 @@ export default function Timeline() {
                   href={cert.credentialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="card group h-full p-5 flex flex-col gap-4 hover:border-fg-3/50 hover:-translate-y-0.5 transition-all"
+                  className="card spotlight group h-full p-5 flex flex-col gap-4 hover:border-fg-3/50 hover:-translate-y-0.5 transition-all"
                 >
                   <div className="flex items-center justify-between gap-3">
                     {cert.logoImage ? (

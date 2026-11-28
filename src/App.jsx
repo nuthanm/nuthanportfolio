@@ -6,6 +6,7 @@ import ImportantInfo from './components/ImportantInfo'
 import AiToolsStrip from './components/AiToolsStrip'
 import Timeline from './components/Timeline'
 import Skills from './components/Skills'
+import CaseStudies from './components/CaseStudies'
 import Portfolio from './components/Portfolio'
 import Testimonials from './components/Testimonials'
 import Contact from './components/Contact'
@@ -77,6 +78,7 @@ export default function App() {
         <AiToolsStrip />
         <Timeline />
         <Skills />
+        <CaseStudies />
         <Portfolio />
         {uiFlags.showTestimonials && <Testimonials />}
         <Contact />

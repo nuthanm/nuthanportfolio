@@ -59,7 +59,7 @@ export default function Skills() {
           {technicalSkills.map((group, i) => {
             const Icon = categoryMeta[group.category]?.icon ?? FiTool
             return (
-              <Reveal key={group.category} delay={Math.min(i * 0.05, 0.25)} className={`card p-6 ${spanByCategory[group.category] ?? ''}`}>
+              <Reveal key={group.category} delay={Math.min(i * 0.05, 0.25)} className={`card spotlight p-6 ${spanByCategory[group.category] ?? ''}`}>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <span className="h-9 w-9 rounded-lg bg-accent/10 text-accent grid place-items-center">

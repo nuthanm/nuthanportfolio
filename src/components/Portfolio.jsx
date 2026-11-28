@@ -60,7 +60,7 @@ function ProjectCard({ app, featured = false, index }) {
         href={app.liveUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="card group h-full p-3 flex flex-col hover:border-fg-3/50 hover:shadow-lift transition-all duration-300"
+        className="card spotlight group h-full p-3 flex flex-col hover:border-fg-3/50 hover:shadow-lift transition-all duration-300"
       >
         <Thumbnail app={app} featured={featured} />
         <div className={`px-3 pt-5 pb-3 flex flex-col ${featured ? 'md:px-5' : ''}`}>
@@ -114,7 +114,7 @@ export default function Portfolio() {
     <section id="portfolio" className="section-padding bg-subtle border-y border-line scroll-mt-20">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
-          index="03"
+          index="04"
           eyebrow="Work"
           title="Things I've shipped."
           description="Side products I design, build and run end to end, mostly finance, productivity and developer tools."

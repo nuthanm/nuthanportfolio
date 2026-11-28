@@ -221,7 +221,7 @@ export default function Testimonials() {
     <section id="testimonials" className="section-padding scroll-mt-20">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
-          index="04"
+          index="05"
           eyebrow="Kind words"
           title="What people say."
           description="Feedback from clients, trainees and colleagues I've worked with."

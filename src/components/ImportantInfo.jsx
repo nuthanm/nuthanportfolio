@@ -4,7 +4,7 @@ import { importantInfo, personalInfo } from '../data'
 
 export default function ImportantInfo() {
   return (
-    <section id="information" className="section-padding section-atmosphere bg-surface">
+    <section id="information" className="section-padding bg-subtle">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -32,7 +32,7 @@ export default function ImportantInfo() {
             transition={{ duration: 0.5, delay: 0.05 }}
             className="glass-card p-6 lg:col-span-1"
           >
-            <div className="rounded-2xl overflow-hidden border border-slate-200 bg-white">
+            <div className="rounded-2xl overflow-hidden border border-line bg-card">
               <img
                 src={personalInfo.photo}
                 alt={`${personalInfo.name} profile`}
@@ -63,7 +63,7 @@ export default function ImportantInfo() {
             <h3 className="text-text-main font-bold text-xl mb-4">Attribution and Copyright Notes</h3>
 
             <div className="space-y-4">
-              <div className="rounded-xl border border-slate-200 bg-white p-4">
+              <div className="rounded-xl border border-line bg-card p-4">
                 <div className="flex items-center gap-2 mb-2 text-text-main font-semibold">
                   <FiImage size={16} className="text-accent" />
                   External Image and Brand Usage
@@ -75,7 +75,7 @@ export default function ImportantInfo() {
                 </ul>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-white p-4">
+              <div className="rounded-xl border border-line bg-card p-4">
                 <div className="flex items-center gap-2 mb-2 text-text-main font-semibold">
                   <FiLock size={16} className="text-accent" />
                   Violation Prevention and Safe Use
@@ -87,12 +87,12 @@ export default function ImportantInfo() {
                 </ul>
               </div>
 
-              <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-                <div className="flex items-center gap-2 mb-2 text-amber-900 font-semibold">
+              <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
+                <div className="flex items-center gap-2 mb-2 text-amber-800 dark:text-amber-300 font-semibold">
                   <FiAlertTriangle size={16} />
                   Legal and Trademark Clarification
                 </div>
-                <p className="text-sm text-amber-900/90 leading-relaxed">
+                <p className="text-sm text-amber-900/90 dark:text-amber-200/90 leading-relaxed">
                   {importantInfo.legalDisclaimer}
                 </p>
               </div>

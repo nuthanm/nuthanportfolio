@@ -32,7 +32,7 @@ export default function AiToolsStrip() {
                   href={tool.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="card group h-full p-5 flex items-start gap-4 hover:border-fg-3/50 transition-colors"
+                  className="card spotlight group h-full p-5 flex items-start gap-4 hover:border-fg-3/50 transition-colors"
                 >
                   <span className="h-10 w-10 shrink-0 rounded-xl bg-subtle border border-line grid place-items-center text-fg">
                     {Icon ? (

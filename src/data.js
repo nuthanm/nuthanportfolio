@@ -210,6 +210,52 @@ export const timeline = [
   },
 ]
 
+// Architecture case studies shown above the side projects. Written only from
+// facts already on this site (timeline + testimonials). Add real numbers to
+// `outcome` (e.g. "PR review time down 40%") when you have them; that is the
+// single biggest upgrade these cards can get.
+export const caseStudies = [
+  {
+    id: 'dnav-architecture',
+    client: 'DNAV Ireland',
+    period: 'KANINI',
+    title: 'Owning architecture for a feature team that had none',
+    problem:
+      'A feature delivery team was building without an architect, so design decisions and technical guidance sat with developers who also had to ship.',
+    approach:
+      'Joined as architect and took ownership of the design and architectural decisions, then backed the team with technical guidance and hands-on code reviews.',
+    outcome:
+      'The team could focus entirely on implementation, and the project was delivered on time.',
+    tags: ['Solution Architecture', '.NET', 'Code Review', 'Delivery'],
+  },
+  {
+    id: 'azure-devops-pr-automation',
+    client: 'Internal engineering',
+    period: 'KANINI',
+    title: 'Automating pull request flow in Azure DevOps',
+    problem:
+      'Pull requests waited on manual reviewer assignment, and leads had no consolidated view of review activity across repositories.',
+    approach:
+      'Built Azure DevOps PR automation covering automatic reviewer assignment and PR insights reporting, alongside reviews and pair programming to raise code quality.',
+    outcome:
+      'Reviewers are assigned without manual triage, and teams get regular insight into PR activity and review health.',
+    tags: ['Azure DevOps', 'Automation', 'C#', 'Engineering Productivity'],
+  },
+  {
+    id: 'oracle-sqlserver-migration',
+    client: 'Bank of America',
+    period: 'TCS',
+    title: 'Moving banking workloads from Oracle to SQL Server',
+    problem:
+      'Banking application workloads had to move from Oracle to SQL Server without breaking the ASP.NET MVC and WCF services built on top of them.',
+    approach:
+      'Delivered the Oracle-to-SQL Server migration together with the WCF service layer in ASP.NET MVC and C#, backed by unit tests to guard behaviour through the change.',
+    outcome:
+      'Services moved onto the SQL Server platform with test coverage protecting existing behaviour.',
+    tags: ['Data Migration', 'SQL Server', 'WCF', 'ASP.NET MVC'],
+  },
+]
+
 export const certifications = [
   {
     id: 1,

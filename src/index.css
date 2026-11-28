@@ -13,6 +13,7 @@
   --fg-3: 107 117 137;
   --accent: 37 99 235;
   --accent-strong: 29 78 216;
+  --accent-2: 124 58 237;
   --on-accent: 255 255 255;
   --shadow: 15 23 42;
   color-scheme: light;
@@ -28,6 +29,7 @@
   --fg-3: 122 132 151;
   --accent: 110 155 255;
   --accent-strong: 147 180 255;
+  --accent-2: 167 139 250;
   --on-accent: 8 12 24;
   --shadow: 0 0 0;
   color-scheme: dark;
@@ -103,6 +105,41 @@
   .input {
     @apply w-full bg-bg border border-line rounded-xl px-4 py-3 text-fg text-sm placeholder:text-fg-3
       focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-colors;
+  }
+
+  /* Accent gradient text (hero surname). Falls back to the accent colour. */
+  .text-gradient {
+    color: rgb(var(--accent));
+    background-image: linear-gradient(100deg, rgb(var(--accent)) 0%, rgb(var(--accent-2)) 55%, rgb(var(--accent-strong)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Cursor-follow glow for interactive cards. --mx / --my are set by the
+     pointer listener in main.jsx; the glow only shows on hover-capable devices. */
+  .spotlight {
+    @apply relative isolate;
+  }
+  .spotlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(var(--accent) / 0.09),
+      transparent 60%
+    );
+  }
+  @media (hover: hover) {
+    .spotlight:hover::before {
+      opacity: 1;
+    }
   }
 
   /* Hero-only backdrop: faded grid + accent glow */

@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import { motion } from 'framer-motion'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { AnimatePresence, animate, motion, useInView, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-scroll'
 import { FiArrowRight, FiGithub, FiLinkedin, FiMail, FiMapPin, FiTwitter } from 'react-icons/fi'
 import { SiCodementor, SiMedium } from 'react-icons/si'
@@ -8,6 +8,39 @@ import { githubStats, personalInfo, timeline } from '../data'
 const coreStack = ['.NET 8', 'C#', 'ASP.NET Web API', 'Azure', 'SQL Server', 'React', 'TypeScript', 'Azure DevOps']
 
 const GITHUB_STATS_CACHE_KEY = 'hero.githubStatsCache.v1'
+
+const focusAreas = ['.NET at enterprise scale', 'Azure cloud platforms', 'API-first systems', 'AI-assisted delivery']
+const longestFocusArea = focusAreas.reduce((a, b) => (b.length > a.length ? b : a))
+
+const statColumns = { 1: 'md:grid-cols-1', 2: 'md:grid-cols-2', 3: 'md:grid-cols-3', 4: 'md:grid-cols-4' }
+
+// Counts a stat up from 0 the first time it scrolls into view.
+function CountUp({ value }) {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true })
+  const reduceMotion = useReducedMotion()
+  const target = Number(value)
+  const decimals = String(value).includes('.') ? String(value).split('.')[1].length : 0
+  const animatable = Number.isFinite(target) && !reduceMotion
+  const [shown, setShown] = useState(animatable ? 0 : target)
+
+  useEffect(() => {
+    if (!animatable) {
+      setShown(target)
+      return undefined
+    }
+    if (!inView) return undefined
+    const controls = animate(0, target, {
+      duration: 1.2,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (v) => setShown(v),
+    })
+    return () => controls.stop()
+  }, [animatable, inView, target])
+
+  if (!Number.isFinite(target)) return <span ref={ref}>{value}</span>
+  return <span ref={ref}>{shown.toFixed(decimals)}</span>
+}
 
 function readCachedGithubStats() {
   if (typeof window === 'undefined') {
@@ -202,8 +235,6 @@ export default function Hero() {
 
       try {
         const endpoint = `${githubStatsEndpoint}?username=${encodeURIComponent(githubUsername)}`
-        console.log(`[Hero] Fetching GitHub stats from: ${endpoint}`)
-        
         const response = await fetch(endpoint, {
           method: 'GET',
           headers: { Accept: 'application/json' },
@@ -226,11 +257,6 @@ export default function Hero() {
           return
         }
 
-        console.log('[Hero] GitHub stats fetched successfully:', {
-          publicRepos: data.publicRepos,
-          currentYear: data.contributionsCurrentYear,
-          soFar: data.contributionsSoFar,
-        })
 
         const freshStats = {
           publicRepos: Number(data.publicRepos || 0),
@@ -254,7 +280,20 @@ export default function Hero() {
     }
   }, [githubStatsEndpoint, githubUsername])
 
+  // Hide tiles that have no real number yet (e.g. the GitHub API is down and
+  // nothing is cached) instead of showing a bare dash.
+  const visibleStats = resolvedStats.filter((stat) => /\d/.test(String(stat.value || '')))
+
   const currentRole = timeline[0]
+
+  // Rotating focus line under the name; stays on the first item for reduced motion.
+  const reduceMotion = useReducedMotion()
+  const [focusIndex, setFocusIndex] = useState(0)
+  useEffect(() => {
+    if (reduceMotion) return undefined
+    const id = window.setInterval(() => setFocusIndex((i) => (i + 1) % focusAreas.length), 2600)
+    return () => window.clearInterval(id)
+  }, [reduceMotion])
   const socials = [
     { icon: FiGithub, href: personalInfo.social.github, label: 'GitHub' },
     { icon: FiLinkedin, href: personalInfo.social.linkedin, label: 'LinkedIn' },
@@ -289,11 +328,29 @@ export default function Hero() {
             <h1 className="mt-6 text-5xl sm:text-6xl lg:text-7xl font-semibold text-fg leading-[0.95] tracking-[-0.04em]">
               {personalInfo.name.split(' ')[0]}
               <br />
-              <span className="text-fg-3">{personalInfo.name.split(' ').slice(1).join(' ')}</span>
+              <span className="text-gradient pb-[0.08em]">{personalInfo.name.split(' ').slice(1).join(' ')}</span>
             </h1>
 
-            <p className="mt-6 font-mono text-sm text-accent">
-              {currentRole?.role} · .NET · Azure · API-first
+            <p className="mt-6 flex flex-wrap items-baseline gap-x-2 font-mono text-sm text-fg-2">
+              <span>{currentRole?.role}</span>
+              <span aria-hidden="true" className="text-line">/</span>
+              <span className="sr-only">Focus areas: {focusAreas.join(', ')}</span>
+              <span aria-hidden="true" className="relative inline-grid overflow-hidden text-accent">
+                {/* Invisible widest item reserves the width so the line never jumps. */}
+                <span className="invisible col-start-1 row-start-1">{longestFocusArea}</span>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={focusAreas[focusIndex]}
+                    initial={{ y: '100%', opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: '-100%', opacity: 0 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="col-start-1 row-start-1"
+                  >
+                    {focusAreas[focusIndex]}
+                  </motion.span>
+                </AnimatePresence>
+              </span>
             </p>
             <p className="mt-3 max-w-xl text-lg md:text-xl text-fg-2 leading-relaxed">
               {personalInfo.tagline}
@@ -328,7 +385,7 @@ export default function Hero() {
         </motion.div>
 
         {/* Photo */}
-        <motion.div {...tile(0.08)} className="card relative overflow-hidden lg:col-span-4 lg:row-span-2 min-h-[22rem] group">
+        <motion.div {...tile(0.08)} className="card relative overflow-hidden lg:col-span-4 lg:row-span-2 aspect-[4/3] sm:aspect-auto sm:min-h-[22rem] group">
           <picture>
             {personalInfo.photo.endsWith('.jpg') && (
               <source srcSet={personalInfo.photo.replace(/\.jpg$/, '.webp')} type="image/webp" />
@@ -356,21 +413,26 @@ export default function Hero() {
         </motion.div>
 
         {/* Stats */}
-        <motion.div {...tile(0.16)} className="card lg:col-span-8 grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-line overflow-hidden">
-          {resolvedStats.map((stat) => {
+        <motion.div
+          {...tile(0.16)}
+          className={`card lg:col-span-8 grid grid-cols-2 ${statColumns[visibleStats.length] ?? 'md:grid-cols-4'} gap-px bg-line overflow-hidden`}
+        >
+          {visibleStats.map((stat, i) => {
             const raw = String(stat.value || '')
             const cached = raw.endsWith('*')
             const value = cached ? raw.slice(0, -1) : raw
+            const spanFull = visibleStats.length % 2 === 1 && i === visibleStats.length - 1
             return (
-              <div key={stat.label} className="p-5 md:p-6" title={cached ? 'Last known value (live GitHub data unavailable)' : undefined}>
+              <div
+                key={stat.label}
+                className={`bg-card p-5 md:p-6 ${spanFull ? 'col-span-2 md:col-span-1' : ''}`}
+                title={cached ? 'Last known value (live GitHub data unavailable)' : undefined}
+              >
                 <p className="text-3xl md:text-4xl font-semibold text-fg tabular-nums tracking-tight">
-                  {value}
+                  <CountUp value={value} />
                   {stat.label.startsWith('Years') && <span className="text-accent">+</span>}
                 </p>
-                <p className="mt-1.5 text-xs text-fg-3 leading-snug">
-                  {stat.label}
-                  {cached && <span className="ml-1 text-fg-3/70">· cached</span>}
-                </p>
+                <p className="mt-1.5 text-xs text-fg-3 leading-snug">{stat.label}</p>
               </div>
             )
           })}

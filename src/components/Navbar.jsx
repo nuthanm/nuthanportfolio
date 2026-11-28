@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-scroll'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
 import { FiMenu, FiMoon, FiSun, FiX, FiArrowUpRight } from 'react-icons/fi'
 import { personalInfo, uiFlags } from '../data'
 import { useTheme } from './ui'
@@ -54,6 +54,8 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('hero')
+  const { scrollYProgress } = useScroll()
+  const progress = useSpring(scrollYProgress, { stiffness: 260, damping: 40, restDelta: 0.001 })
 
   useEffect(() => {
     const onScroll = () => {
@@ -87,6 +89,11 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 px-3 pt-3 md:pt-4">
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: progress }}
+        className="fixed top-0 inset-x-0 h-0.5 origin-left bg-accent z-[60]"
+      />
       <nav
         aria-label="Primary"
         className={`mx-auto max-w-5xl flex items-center justify-between gap-4 rounded-full border px-3 py-2 pl-5 transition-all duration-300 ${
