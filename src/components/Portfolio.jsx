@@ -39,7 +39,7 @@ function Thumbnail({ app, featured }) {
           width="1200"
           height="750"
           onError={() => setFailed(true)}
-          className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+          className="absolute inset-0 h-full w-full object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.03]"
         />
       ) : (
         <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-accent/15 via-subtle to-subtle">
