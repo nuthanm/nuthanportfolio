@@ -432,6 +432,17 @@ export const portfolio = [
     status: "live",
   },
   {
+    id: 4,
+    name: "Snipmat",
+    description:
+      "Private, on-device background removal — drop a photo, snip the backdrop, and save a clean cut-out. Your image never leaves the browser.",
+    tech: ["Next.js", "React", "Vercel"],
+    liveUrl: "https://snipmat.vercel.app/",
+    image: "/thumbnails/snipmat.webp",
+    category: "Web App",
+    status: "live",
+  },
+  {
     id: 2,
     name: "AI Dev Reference",
     description:
@@ -451,17 +462,6 @@ export const portfolio = [
     liveUrl: "https://lets-evaluate.vercel.app/",
     image: "/thumbnails/lets-evaluate-v2.svg",
     category: "Interview Evaluation",
-    status: "maintenance",
-  },
-  {
-    id: 4,
-    name: "KeepCut",
-    description:
-      "Private, on-device background removal — drop a photo, snip the backdrop, and keep every pixel in your browser.",
-    tech: ["Next.js", "React", "Vercel"],
-    liveUrl: "https://keepcut.vercel.app/",
-    image: "/thumbnails/keepcut.webp",
-    category: "Web App",
     status: "maintenance",
   },
   {
